@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIT UX UI – Biblioteca de UI Kits</title>
+  <meta name="description" content="KIT UX UI es una colección de UI Kits por tendencias para diseñadores, docentes y estudiantes." />
+
+  <style>
+    :root {
+      --bg: #070c13;
+      --bg-soft: #0f1724;
+      --card: #121b2b;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #ff007b;
+      --accent-soft: rgba(255, 0, 123, 0.12);
+      --border-soft: rgba(148, 163, 184, 0.25);
+      --radius-lg: 18px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Inter", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top left, rgba(255, 0, 123, 0.08), transparent 55%),
+                  linear-gradient(to bottom, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 0.82));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: conic-gradient(from 140deg, #ff007b, #22d3ee, #a855f7, #ff007b);
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.6);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      opacity: 0.8;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      background: radial-gradient(circle at top left, rgba(255, 0, 123, 0.16), transparent 60%);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 3.2rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.1rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at left, rgba(129, 140, 248, 0.25), transparent 60%);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #ff007b, #22d3ee, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #f97316, #ff007b 40%, #22d3ee 100%);
+      color: #0b1020;
+      box-shadow: 0 16px 35px rgba(236, 72, 153, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(236, 72, 153, 0.9);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.65);
+      border-color: rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: rgba(248, 250, 252, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-note strong {
+      color: #e5e7eb;
+    }
+
+    .hero-preview {
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+      border-radius: var(--radius-xl);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-preview::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(244, 114, 182, 0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-preview-inner {
+      position: relative;
+      border-radius: 18px;
+      padding: 1.1rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .preview-dot-row {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.4);
+    }
+
+    .preview-dot:nth-child(1) {
+      background: #f97373;
+    }
+
+    .preview-dot:nth-child(2) {
+      background: #facc15;
+    }
+
+    .preview-dot:nth-child(3) {
+      background: #4ade80;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .preview-card {
+      border-radius: 14px;
+      padding: 0.6rem 0.6rem 0.7rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.63rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .preview-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22d3ee;
+    }
+
+    .preview-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .preview-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .preview-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(248, 250, 252, 0.1), rgba(148, 163, 184, 0.4));
+      overflow: hidden;
+      margin-top: 0.3rem;
+    }
+
+    .preview-bar-fill {
+      height: 100%;
+      width: 72%;
+      background: linear-gradient(90deg, #ff007b, #22d3ee, #a855f7);
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 2.3rem 0;
+    }
+
+    .section + .section {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .grid-kits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .kit-card {
+      background: radial-gradient(circle at top left, rgba(248, 113, 113, 0.14), transparent 60%),
+                  linear-gradient(to bottom right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    .kit-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-muted);
+    }
+
+    .kit-name {
+      font-weight: 600;
+    }
+
+    .kit-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+    }
+
+    .chip {
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.7rem;
+    }
+
+    .how-step {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 0.9rem;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      font-size: 0.88rem;
+    }
+
+    .how-step-number {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .how-step-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-card {
+      max-width: 640px;
+      margin: 0 auto;
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.4rem 1.3rem;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .about-highlight {
+      color: #e5e7eb;
+    }
+
+    .about-sign {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem 1.1rem;
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .contact-pill {
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      background: #020617;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.2rem 1.5rem 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .footer-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+
+    .footer-btn.primary {
+      border-color: rgba(248, 250, 252, 0.5);
+      background: radial-gradient(circle at top left, rgba(255, 0, 123, 0.16), rgba(15, 23, 42, 1));
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-preview {
+        order: -1;
+      }
+
+      nav {
+        gap: 0.9rem;
+      }
+
+      .nav-links {
+        display: none; /* si quieres menú hamburguesa ya lo montamos luego */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wrapper {
+        padding-inline: 1rem;
+      }
+
+      .header-inner {
+        padding-inline: 1rem;
+      }
+
+      .grid-kits,
+      .how-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.4rem;
+      }
+
+      .section {
+        padding-block: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          KIT<span>UX</span>UI
+        </div>
+        <nav>
+          <div class="nav-links">
+            <a href="#kits">Kits</a>
+            <a href="#how">Cómo funciona</a>
+            <a href="#about">Sobre el proyecto</a>
+            <a href="#contact">Contacto</a>
+          </div>
+          <a href="#kits" class="nav-cta">Explorar UI Kits</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            UI kits por tendencias · Figma friendly
+          </div>
+          <h1 class="hero-title">
+            Una biblioteca de <span>UI Kits</span> lista para tus clases y proyectos.
+          </h1>
+          <p class="hero-subtitle">
+            KIT UX UI reúne interfaces por tendencias (glassmorphism, neobrutalismo, futurismo…) 
+            pensadas para docentes, estudiantes y diseñadores que quieren partir de una base clara y bien estructurada.
+          </p>
+          <div class="hero-actions">
+            <a href="#kits" class="btn btn-primary">
+              Ver kits destacados
+            </a>
+            <a href="#how" class="btn btn-ghost">
+              Cómo usar KIT UX UI
+            </a>
+          </div>
+          <p class="hero-note">
+            <strong>Gratis de ver y fácil de clonar.</strong> Cada kit incluye colores, degradados, tipografía,
+            iconos y ejemplos de componentes.
+          </p>
+        </div>
+
+        <aside class="hero-preview" aria-hidden="true">
+          <div class="hero-preview-inner">
+            <div class="preview-head">
+              <div class="preview-dot-row">
+                <div class="preview-dot"></div>
+                <div class="preview-dot"></div>
+                <div class="preview-dot"></div>
+              </div>
+              <span>KitUXUI · Dashboard</span>
+            </div>
+
+            <div class="preview-grid">
+              <div class="preview-card">
+                <span class="preview-pill">
+                  <span class="preview-pill-dot"></span>
+                  Glassmorphism
+                </span>
+                <div class="preview-title">Translucent Panels</div>
+                <div class="preview-meta">CTA, cards, inputs &amp; modals</div>
+                <div class="preview-bar">
+                  <div class="preview-bar-fill"></div>
+                </div>
+              </div>
+              <div class="preview-card">
+                <span class="preview-pill">
+                  <span class="preview-pill-dot"></span>
+                  Neobrutalist
+                </span>
+                <div class="preview-title">Bold Grids</div>
+                <div class="preview-meta">Color blocks + chunky buttons</div>
+                <div class="preview-bar">
+                  <div class="preview-bar-fill" style="width: 58%;"></div>
+                </div>
+              </div>
+              <div class="preview-card">
+                <span class="preview-pill">
+                  <span class="preview-pill-dot"></span>
+                  Futurism
+                </span>
+                <div class="preview-title">Gradient Systems</div>
+                <div class="preview-meta">Neon, blur &amp; cinematic glow</div>
+                <div class="preview-bar">
+                  <div class="preview-bar-fill" style="width: 86%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- KITS DESTACADOS -->
+      <section class="section" id="kits">
+        <div class="section-header">
+          <p class="section-kicker">Kits destacados</p>
+          <h2 class="section-title">Empieza por una tendencia</h2>
+          <p class="section-desc">
+            Elige un estilo, descarga o clona el archivo y adapta los componentes a tu proyecto. 
+            La idea es que puedas enseñar o diseñar sin perder tiempo maquetando desde cero.
+          </p>
+        </div>
+
+        <div class="grid-kits">
+          <article class="kit-card">
+            <p class="kit-label">01 · Glassmorphism UI</p>
+            <p class="kit-name">Translucent Dashboard Kit</p>
+            <p class="kit-meta">
+              Panels con blur suave, tarjetas, botones, inputs, modales y toasts listos para layout de dashboard.
+            </p>
+            <div class="chip-row">
+              <span class="chip">FF007B · Cyan · Violet</span>
+              <span class="chip">SF Pro / Poppins</span>
+              <span class="chip">Dark &amp; Light</span>
+            </div>
+          </article>
+
+          <article class="kit-card">
+            <p class="kit-label">02 · Neobrutalist</p>
+            <p class="kit-name">Chunky Portfolio Kit</p>
+            <p class="kit-meta">
+              Ideal para portafolios de diseño y proyectos de clase con colores planos, bloques y tipografía fuerte.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Bloques de color</span>
+              <span class="chip">Grid rígido</span>
+              <span class="chip">Botones gorditos</span>
+            </div>
+          </article>
+
+          <article class="kit-card">
+            <p class="kit-label">03 · Gradient Futurism</p>
+            <p class="kit-name">Cinematic Landing Kit</p>
+            <p class="kit-meta">
+              Landings con degradados pesados, fondos oscuros y componentes pensados para productos tech.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Gradientes pesados</span>
+              <span class="chip">Hero + pricing</span>
+              <span class="chip">Componentes reusables</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CÓMO FUNCIONA -->
+      <section class="section" id="how">
+        <div class="section-header">
+          <p class="section-kicker">Cómo funciona</p>
+          <h2 class="section-title">Diseñado para usarlo en 3 pasos</h2>
+          <p class="section-desc">
+            KIT UX UI está pensado para que puedas mostrar tendencias de diseño en clase o lanzar una interfaz 
+            rápida sin pelearte con el layout base.
+          </p>
+        </div>
+
+        <div class="how-grid">
+          <div class="how-step">
+            <p class="how-step-number">Paso 1</p>
+            <p class="how-step-title">Elige un kit y una tendencia</p>
+            <p>
+              Entra en el kit que quieras (glass, neobrutalist, futurista…) y revisa la paleta, tipografía 
+              y ejemplos de componentes.
+            </p>
+          </div>
+          <div class="how-step">
+            <p class="how-step-number">Paso 2</p>
+            <p class="how-step-title">Duplica y adapta</p>
+            <p>
+              Duplica el archivo en Figma o descarga el recurso que toque y cambia textos, colores y logos para
+              tu proyecto o ejercicio.
+            </p>
+          </div>
+          <div class="how-step">
+            <p class="how-step-number">Paso 3</p>
+            <p class="how-step-title">Enseña, prototipa y publica</p>
+            <p>
+              Usa los componentes como base para explicar UI, prototipar más rápido o tener una web presentable 
+              en muy poco tiempo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE EL PROYECTO -->
+      <section class="section" id="about">
+        <div class="section-header">
+          <p class="section-kicker">Sobre KIT UX UI</p>
+          <h2 class="section-title">Un proyecto docente y muy friki del diseño</h2>
+        </div>
+
+        <article class="about-card">
+          <p>
+            <span class="about-highlight">KIT UX UI</span> nace como una forma sencilla de enseñar tendencias
+            de diseño de interfaces sin perder horas montando wireframes básicos. Todos los kits están pensados
+            para que cualquier estudiante pueda abrirlos y entender qué está pasando a nivel de color, tipografía,
+            grid y componentes.
+          </p>
+          <p style="margin-top: 0.6rem;">
+            Detrás del proyecto está <span class="about-highlight">Transmediarte</span>, desde Madrid, 
+            mezclando docencia, UX, UI y muchas pizzas mientras se preparan clases, prácticas y demos
+            para distintos grados y másteres.
+          </p>
+          <p class="about-sign">
+            Si te sirve para tus clases o tus proyectos, ya ha cumplido su misión.
+          </p>
+        </article>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="section" id="contact">
+        <div class="section-header">
+          <p class="section-kicker">Contacto</p>
+          <h2 class="section-title">¿Quieres colaborar o usarlo en tu escuela?</h2>
+          <p class="section-desc">
+            Escríbeme si quieres adaptar un kit a tu asignatura, crear uno nuevo o simplemente contarme cómo lo estás usando.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            Puedes contactar por correo:
+            <br />
+            <strong>hola@kituxui.com</strong> (pon aquí el que vayas a usar).
+          </div>
+          <div class="contact-row">
+            <span class="contact-pill">Ideal para docentes y formadores</span>
+            <span class="contact-pill">Apto para estudiantes de diseño</span>
+            <span class="contact-pill">UI kits listos para Figma</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          © <span id="year"></span> KIT UX UI. Biblioteca de UI Kits por tendencias.
+        </div>
+        <div class="footer-buttons">
+          <a class="footer-btn primary" href="https://transmediarte.com" target="_blank" rel="noopener noreferrer">
+            by Transmediarte
+          </a>
+          <a class="footer-btn" href="https://kituxui.com">
+            back to kituxui.com
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // año automático en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
